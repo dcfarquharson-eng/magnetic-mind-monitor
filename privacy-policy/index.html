@@ -3,53 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - The Magnetic Mind</title>
+    <title>The Magnetic Mind Institute Privacy Policy</title>
+    <meta name="description" content="The Magnetic Mind Institute Privacy Policy explaining data collection, TikTok Login Kit and Content Posting API usage, token security, retention, and user privacy rights.">
     <style>
+        :root {
+            --navy: #0a192f;
+            --navy-card: #112240;
+            --gold: #c5a059;
+            --text: #e6f1ff;
+            --muted: #a8b2d1;
+            --border: rgba(197, 160, 89, 0.22);
+        }
+        * { box-sizing: border-box; }
         body {
             margin: 0;
             padding: 0;
-            background-color: #0a192f;
-            color: #e6f1ff;
+            background-color: var(--navy);
+            color: var(--text);
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
         }
+        .topbar {
+            background: rgba(10, 25, 47, 0.96);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .topbar a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .topbar-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+        .topbar-links a {
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .topbar-links a:hover { color: var(--gold); }
         .container {
-            max-width: 800px;
-            margin: 4rem auto;
-            padding: 0 2rem;
+            max-width: 860px;
+            margin: 3rem auto;
+            padding: 0 1.5rem 4rem;
         }
-        h1, h2 { color: #c5a059; }
-        a { color: #c5a059; }
+        h1 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        h2 {
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-top: 2.2rem;
+            margin-bottom: 0.6rem;
+        }
+        h3 {
+            color: var(--text);
+            font-size: 1.05rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        p, li {
+            color: #d6e2f5;
+            font-size: 0.97rem;
+        }
+        ul {
+            padding-left: 1.4rem;
+        }
+        li {
+            margin-bottom: 0.45rem;
+        }
+        a { color: var(--gold); }
+        .callout {
+            background: var(--navy-card);
+            border-left: 4px solid var(--gold);
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            margin: 1.25rem 0;
+        }
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 2rem 1.5rem;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+        footer a {
+            margin: 0 0.75rem;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <p>Last updated: June 20, 2026</p>
-        
-        <h2>1. Introduction</h2>
-        <p>Welcome to The Magnetic Mind Institute. We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, and protect your information when you use our website, integrations, or the "The Magnetic Mind" mobile and web applications.</p>
-        
-        <h2>2. Data We Collect</h2>
-        <p>To provide you with the best experience, we collect the following types of information when you use our platform:</p>
-        <ul>
-            <li><strong>Contact Information:</strong> We collect your Name and Email Address when you create an account to personalize your experience and for account recovery.</li>
-            <li><strong>Identifiers:</strong> We generate and collect a User ID to link your data to your account securely.</li>
-            <li><strong>Purchases:</strong> We collect Purchase History to manage your auto-renewing premium subscriptions. Payment processing is handled securely; we do not store your credit card information directly.</li>
-        </ul>
-        <p>The platform also stores your daily manifestations and goals locally on your device and securely on our cloud servers to sync across your devices.</p>
-        
-        <h2>3. How We Use Your Data</h2>
-        <p>Your data is used solely to provide and improve the services offered within the platform, such as syncing your manifestation journal across devices, managing your premium subscription, providing daily encouragement, and enabling social media content syndication with your explicit authorization.</p>
-        
-        <h2>4. Data Sharing and Security</h2>
-        <p>We do not sell your personal data to third parties. We use industry-standard security measures to ensure your data is protected against unauthorized access.</p>
+    <header class="topbar">
+        <a href="https://themagneticmind.institute/">The Magnetic Mind Institute</a>
+        <nav class="topbar-links" aria-label="Navigation">
+            <a href="https://themagneticmind.institute/">Home</a>
+            <a href="https://themagneticmind.institute/creator-studio.html">Creator Studio</a>
+            <a href="https://themagneticmind.institute/terms-of-service/">Terms of Service</a>
+            <a href="https://themagneticmind.institute/privacy-policy/">Privacy Policy</a>
+            <a href="https://themagneticmind.institute/contact.html">Contact</a>
+        </nav>
+    </header>
 
-        <h2>5. Data Deletion</h2>
-        <p>You have the right to request the deletion of your personal data at any time. You can initiate account deletion directly within the mobile app settings menu or by contacting us, which will permanently remove your account, contact information, identifiers, and all associated journal data from our servers.</p>
-        
-        <h2>6. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy or the data we collect, please contact us at admin@themagneticmind.institute.</p>
-    </div>
+    <main class="container">
+        <h1>The Magnetic Mind Institute Privacy Policy</h1>
+        <p class="meta">
+            <strong>Effective Date:</strong> December 2, 2026 &nbsp;|&nbsp;
+            <strong>Website:</strong> <a href="https://themagneticmind.institute/">https://themagneticmind.institute/</a> &nbsp;|&nbsp;
+            <strong>Contact:</strong> <a href="mailto:admin@themagneticmind.institute">admin@themagneticmind.institute</a>
+        </p>
+
+        <h2>1. Introduction and Scope</h2>
+        <p>The Magnetic Mind Institute ("we," "our," or "us") operates the website <a href="https://themagneticmind.institute/">https://themagneticmind.institute/</a>, including our educational resources, community fellowship pages, and the The Magnetic Mind Institute Creator Studio (collectively, the "Services"). We respect your privacy and are committed to safeguarding personal information collected through our Services.</p>
+        <p>This Privacy Policy explains what information we collect, how we use and protect it, how our TikTok Login Kit and TikTok Content Posting API integration operates, how long we retain information, and the rights available to you under applicable privacy laws.</p>
+
+        <h2>2. Information We Collect</h2>
+        <h3>2.1 Information You Provide Directly</h3>
+        <ul>
+            <li><strong>Account and Contact Information:</strong> Name, email address, and login credentials when you register for a member account, request an educational guide, or contact our team.</li>
+            <li><strong>Journal, Goal, and Educational Inputs:</strong> Personal-development notes, affirmations, and study progress you voluntarily submit while using member tools.</li>
+            <li><strong>Communications:</strong> Messages, support inquiries, and feedback sent to <a href="mailto:admin@themagneticmind.institute">admin@themagneticmind.institute</a>.</li>
+        </ul>
+
+        <h3>2.2 Information Collected Through TikTok Integration (Creator Studio)</h3>
+        <p>When you voluntarily connect your TikTok account inside The Magnetic Mind Institute Creator Studio (<a href="https://themagneticmind.institute/creator-studio.html">creator-studio.html</a>) using TikTok's official OAuth 2.0 flow, we request only the permissions necessary to provide the publishing workflow:</p>
+        <ul>
+            <li><strong>Basic Profile Information (<code>user.info.basic</code>):</strong> Your TikTok Open ID, display name, and profile avatar so we can show which TikTok account is currently connected.</li>
+            <li><strong>Video Publishing Permissions (<code>video.publish</code> and <code>video.upload</code>):</strong> Used exclusively to query your TikTok creator posting settings (such as available privacy levels and interaction controls) and to upload and publish video content that you explicitly choose and submit.</li>
+            <li><strong>OAuth Tokens:</strong> Short-lived access tokens and refresh tokens issued by TikTok, stored securely on our server strictly to maintain your active Creator Studio session until you disconnect or the token expires.</li>
+            <li><strong>Video Files and Captions:</strong> Video files selected from your device are transmitted via TikTok's direct <code>FILE_UPLOAD</code> endpoint solely to fulfill your publish request. We do not permanently store, archive, sell, or redistribute your uploaded TikTok video files.</li>
+        </ul>
+
+        <h3>2.3 Automatically Collected Technical Information</h3>
+        <ul>
+            <li><strong>Server Logs and Security Data:</strong> IP address, browser type, device type, referring URL, and timestamps used to maintain security, prevent abuse, and diagnose technical errors.</li>
+            <li><strong>Session Identifiers and Cookies:</strong> Essential browser storage or session identifiers required to keep you signed in and maintain OAuth CSRF state validation during TikTok authentication.</li>
+        </ul>
+
+        <h2>3. How We Use Your Information</h2>
+        <ul>
+            <li>To operate, maintain, and deliver The Magnetic Mind Institute website, member resources, and Creator Studio features.</li>
+            <li>To authenticate your TikTok account through TikTok Login Kit and publish videos to your TikTok account strictly upon your explicit action and chosen privacy/interaction settings.</li>
+            <li>To respond to customer support requests, account recovery inquiries, and deletion requests.</li>
+            <li>To protect the security and integrity of our Services, prevent fraud or unauthorized access, and comply with legal obligations.</li>
+        </ul>
+
+        <div class="callout">
+            <strong>No Unauthorized Posting &amp; No Data Sales:</strong> The Magnetic Mind Institute never sells, rents, or trades your personal data or TikTok account data to third parties, and never publishes content to your TikTok account without your direct review and explicit click of the Publish button.
+        </div>
+
+        <h2>4. TikTok Data Handling, Disconnecting, and Revocation</h2>
+        <p>Our use of information received from TikTok APIs adheres to the TikTok Developer Terms of Service and TikTok API guidelines. You remain in complete control of your TikTok connection at all times:</p>
+        <ul>
+            <li><strong>Disconnect in Creator Studio:</strong> Clicking <em>Disconnect / Log Out</em> inside Creator Studio immediately calls TikTok's official token revocation endpoint (<code>/v2/oauth/revoke/</code>) and permanently deletes your stored OAuth session and tokens from our database.</li>
+            <li><strong>Revoke Directly in TikTok:</strong> You may also revoke access at any time from your TikTok mobile app under <em>Profile &rarr; Menu &rarr; Settings and privacy &rarr; Security &amp; permissions &rarr; Apps and services permissions</em>.</li>
+        </ul>
+
+        <h2>5. Data Sharing and Third-Party Service Providers</h2>
+        <p>We do not sell your personal information. We share personal data only in the following limited circumstances:</p>
+        <ul>
+            <li><strong>TikTok LLC:</strong> When you authenticate and submit a video through Creator Studio, your video file, caption, and chosen post settings are transmitted directly to TikTok's APIs at your direction.</li>
+            <li><strong>Infrastructure and Hosting Providers:</strong> Trusted cloud hosting, database, and email delivery providers (such as GitHub Pages, Render, Neon PostgreSQL, and Resend) that process data solely on our behalf under confidentiality and security obligations.</li>
+            <li><strong>Legal Compliance:</strong> If required by law, subpoena, court order, or to protect the rights, safety, and security of our users and the public.</li>
+        </ul>
+
+        <h2>6. Cookies and Local Storage</h2>
+        <p>We use essential cookies and browser local storage strictly for authentication state, OAuth CSRF security validation, and user interface preferences. We do not use third-party advertising trackers to sell targeted ad profiles. You can clear or block cookies through your browser settings, though disabling essential storage may affect Creator Studio login functionality.</p>
+
+        <h2>7. Data Retention and Security</h2>
+        <ul>
+            <li><strong>Retention:</strong> Member account data is retained while your account remains active. TikTok OAuth state records expire automatically within minutes, and TikTok session tokens are deleted immediately upon logout/revocation or expiration.</li>
+            <li><strong>Security:</strong> All data in transit is encrypted using HTTPS/TLS. Access to backend databases and API credentials is restricted to authorized administrators using environment-isolated secrets and industry-standard access controls.</li>
+        </ul>
+
+        <h2>8. Your Privacy Rights (GDPR, CCPA/CPRA, and U.S. State Laws)</h2>
+        <p>Depending on your location, you may have the following rights regarding your personal information:</p>
+        <ul>
+            <li><strong>Right to Access &amp; Portability:</strong> Request a copy of the personal data we hold about you.</li>
+            <li><strong>Right to Correction:</strong> Request correction of inaccurate or incomplete personal data.</li>
+            <li><strong>Right to Deletion:</strong> Request permanent deletion of your account, personal data, and any stored tokens.</li>
+            <li><strong>Right to Withdraw Consent:</strong> Disconnect third-party integrations (including TikTok) or withdraw consent at any time without penalty.</li>
+            <li><strong>Right to Non-Discrimination:</strong> We will never discriminate against you for exercising any privacy right.</li>
+        </ul>
+        <p>To exercise any of these rights, email <a href="mailto:admin@themagneticmind.institute">admin@themagneticmind.institute</a> with the subject line <em>"Privacy Request"</em>. We verify and fulfill valid requests within 30 days.</p>
+
+        <h2>9. Children's Privacy</h2>
+        <p>The Magnetic Mind Institute Services are not directed to children under the age of 13 (or 16 in jurisdictions where a higher age of digital consent applies). We do not knowingly collect personal information from children. If you believe a child has provided personal data to us, contact <a href="mailto:admin@themagneticmind.institute">admin@themagneticmind.institute</a> immediately so we can delete it.</p>
+
+        <h2>10. International Data Transfers</h2>
+        <p>Our Services are operated from the United States. If you access the Services from outside the United States, your information may be transferred to and processed in the United States, where data protection laws may differ from those in your jurisdiction. By using our Services, you consent to this transfer subject to the safeguards described in this Policy.</p>
+
+        <h2>11. Changes to This Privacy Policy</h2>
+        <p>We may update The Magnetic Mind Institute Privacy Policy periodically to reflect changes in our practices, legal requirements, or platform integrations. Any updates will be posted on this page with a revised Effective Date.</p>
+
+        <h2>12. Contact Us</h2>
+        <p>If you have questions, concerns, or data deletion requests regarding The Magnetic Mind Institute Privacy Policy, please contact us:</p>
+        <ul>
+            <li><strong>Organization:</strong> The Magnetic Mind Institute</li>
+            <li><strong>Email:</strong> <a href="mailto:admin@themagneticmind.institute">admin@themagneticmind.institute</a></li>
+            <li><strong>Website:</strong> <a href="https://themagneticmind.institute/">https://themagneticmind.institute/</a></li>
+            <li><strong>Contact Page:</strong> <a href="https://themagneticmind.institute/contact.html">https://themagneticmind.institute/contact.html</a></li>
+        </ul>
+    </main>
+
+    <footer>
+        <div>
+            <a href="https://themagneticmind.institute/">Home</a>
+            <a href="https://themagneticmind.institute/terms-of-service/">The Magnetic Mind Institute Terms of Service</a>
+            <a href="https://themagneticmind.institute/privacy-policy/">The Magnetic Mind Institute Privacy Policy</a>
+        </div>
+        <p>&copy; 2026 The Magnetic Mind Institute. All Rights Reserved.</p>
+    </footer>
 </body>
 </html>
