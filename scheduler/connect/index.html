@@ -77,6 +77,42 @@
         @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         @keyframes spin { to { transform: rotate(360deg); } }
         .acct .actions { display: flex; flex-direction: column; gap: .5rem; align-items: stretch; }
+        .workspace { margin-top: 1.6rem; display: grid; gap: 1.2rem; }
+        .ws-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .ws-head h2 { margin: 0; font-size: 1.25rem; }
+        .ws-head p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+        .field { margin-bottom: .9rem; }
+        .field label { display: block; font-size: .88rem; color: var(--gold-2); margin-bottom: .35rem; font-weight: 600; }
+        .field textarea, .field input[type="url"] { width: 100%; padding: .75rem .95rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(10,25,47,.7); color: var(--ink); font-family: inherit; font-size: .96rem; }
+        .field textarea { min-height: 92px; resize: vertical; }
+        .field textarea:focus, .field input[type="url"]:focus { outline: none; border-color: var(--gold); }
+        .url-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+        .url-row input { flex: 1; min-width: 220px; }
+        .pub-preview { display: flex; align-items: center; gap: .8rem; margin-top: .6rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); }
+        .pub-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(197,160,89,.4); }
+        .pub-preview small { color: var(--muted); font-size: .84rem; word-break: break-all; }
+        .targets { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin: .8rem 0 1rem; }
+        .targets label { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; font-size: .95rem; color: var(--ink); }
+        .targets input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; }
+        .pub-result { margin-top: 1rem; padding: .85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: .92rem; display: grid; gap: .4rem; }
+        .pub-result.ok { border-color: rgba(95,211,160,.45); background: rgba(95,211,160,.08); }
+        .pub-result.bad { border-color: rgba(255,123,123,.45); background: rgba(255,123,123,.08); }
+        .id-bar { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: .95rem 1.1rem; border-radius: 14px; border: 1px solid rgba(197,160,89,.35); background: rgba(197,160,89,.06); margin-bottom: 1rem; }
+        .id-chip { display: flex; align-items: center; gap: .75rem; }
+        .id-chip img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: var(--navy); }
+        .id-chip .id-name { font-weight: 700; font-size: 1.02rem; }
+        .id-chip .id-meta { font-size: .84rem; color: var(--muted); }
+        .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
+        .post-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(10,25,47,.65); }
+        .post-card img.post-thumb { width: 100%; height: 155px; object-fit: cover; background: rgba(255,255,255,.03); border-bottom: 1px solid var(--line); }
+        .post-body { padding: .85rem .95rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+        .post-text { margin: 0; font-size: .9rem; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .post-date { font-size: .78rem; color: var(--muted); }
+        .post-stats { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: auto; padding-top: .35rem; font-size: .82rem; color: var(--gold-2); }
+        .post-stats span { padding: .18rem .5rem; border-radius: 999px; background: rgba(197,160,89,.10); border: 1px solid rgba(197,160,89,.25); }
+        .post-link { font-size: .83rem; text-decoration: none; color: var(--gold-2); margin-top: .25rem; }
+        .post-link:hover { text-decoration: underline; }
+        .subhead { margin: 1.25rem 0 .7rem; font-size: .98rem; color: var(--gold-2); font-weight: 600; }
         @media (max-width: 820px) { .acct { grid-template-columns: 44px 1fr; } .acct .actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; } .logo { width: 44px; height: 44px; } }
     </style>
 </head>
@@ -165,6 +201,59 @@
                 </div>
             </div>
             <p class="note">Instagram must be a Business or Creator account linked to your Facebook Page. <a href="https://help.instagram.com/570895513091465" target="_blank" rel="noopener" id="link-ig-help">How to link</a></p>
+
+            <!-- Connected Meta Workspace: Live Publish + Page Posts & Engagement -->
+            <div class="workspace hidden" id="meta-workspace">
+                <section class="panel" id="meta-publish-panel">
+                    <div class="ws-head">
+                        <div>
+                            <h2>Publish a Post</h2>
+                            <p id="pub-dest-label">Compose and publish directly to your connected Facebook Page and Instagram account.</p>
+                        </div>
+                        <span class="pill" id="pub-account-pill">Connected</span>
+                    </div>
+                    <form id="form-meta-publish">
+                        <div class="field">
+                            <label for="pub-caption">Post Caption</label>
+                            <textarea id="pub-caption" maxlength="2200" required placeholder="Write the caption to publish to your Facebook Page and Instagram account..."></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="pub-image-url">Image URL (HTTPS — required for Instagram, optional for Facebook)</label>
+                            <div class="url-row">
+                                <input type="url" id="pub-image-url" maxlength="500" placeholder="https://themagneticmind.institute/scheduler/connect/sample-post.jpg">
+                                <button type="button" class="btn ghost" id="btn-use-sample">Use Sample Image</button>
+                            </div>
+                            <div class="pub-preview hidden" id="pub-preview">
+                                <img id="pub-preview-img" alt="Post image preview">
+                                <small id="pub-preview-url"></small>
+                            </div>
+                        </div>
+                        <div class="targets">
+                            <label><input type="checkbox" id="pub-fb" checked> Facebook Page</label>
+                            <label><input type="checkbox" id="pub-ig" checked> Instagram Business Account</label>
+                        </div>
+                        <button type="submit" class="btn" id="btn-publish-now">Publish Now</button>
+                    </form>
+                    <div class="pub-result hidden" id="pub-result" role="status"></div>
+                </section>
+
+                <section class="panel" id="meta-activity-panel">
+                    <div class="ws-head">
+                        <div>
+                            <h2>Connected Page Posts &amp; Engagement</h2>
+                            <p>Live posts and engagement retrieved from your selected Facebook Page and linked Instagram account.</p>
+                        </div>
+                        <button type="button" class="btn ghost" id="btn-refresh-posts">Refresh Page Activity</button>
+                    </div>
+                    <div class="id-bar hidden" id="meta-page-identity"></div>
+                    <p class="note hidden" id="meta-posts-status" style="margin:.4rem 0 .8rem;text-align:left"></p>
+                    <div class="posts-grid" id="meta-fb-posts"></div>
+                    <div class="hidden" id="meta-ig-section">
+                        <div class="subhead" id="meta-ig-heading">Recent Instagram Posts</div>
+                        <div class="posts-grid" id="meta-ig-posts"></div>
+                    </div>
+                </section>
+            </div>
         </section>
 
         <div class="msg" id="msg" role="status"></div>
@@ -234,12 +323,160 @@
             });
         }
 
+        var SAMPLE_IMG = "https://themagneticmind.institute/scheduler/connect/sample-post.jpg";
+        var metaLoadedOnce = false;
+
+        function safeHttps(u) {
+            return (typeof u === "string" && u.indexOf("https://") === 0) ? u : "";
+        }
+
+        function fmtDate(s) {
+            if (!s) return "";
+            var d = new Date(s);
+            return isNaN(d.getTime()) ? s : d.toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+        }
+
+        function updatePreview() {
+            var u = safeHttps(($("pub-image-url").value || "").trim());
+            var box = $("pub-preview");
+            if (u) {
+                $("pub-preview-img").src = u;
+                $("pub-preview-url").textContent = u;
+                box.classList.remove("hidden");
+            } else {
+                box.classList.add("hidden");
+            }
+        }
+
+        function renderIdentity(page, ig) {
+            var bar = $("meta-page-identity");
+            bar.innerHTML = "";
+            if (!page) { bar.classList.add("hidden"); return; }
+            bar.classList.remove("hidden");
+
+            var left = document.createElement("div"); left.className = "id-chip";
+            if (safeHttps(page.picture_url)) {
+                var av = document.createElement("img"); av.src = safeHttps(page.picture_url); av.alt = page.name || "Facebook Page";
+                left.appendChild(av);
+            }
+            var info = document.createElement("div");
+            var nm = document.createElement("div"); nm.className = "id-name"; nm.textContent = "Facebook Page: " + (page.name || "Connected Page");
+            var meta = document.createElement("div"); meta.className = "id-meta";
+            var parts = ["Page ID: " + (page.id || "")];
+            if (typeof page.followers_count === "number") parts.push(page.followers_count + " followers");
+            if (typeof page.fan_count === "number") parts.push(page.fan_count + " likes");
+            meta.textContent = parts.join(" · ");
+            info.appendChild(nm); info.appendChild(meta);
+            if (safeHttps(page.link)) {
+                var a = document.createElement("a"); a.className = "post-link"; a.href = safeHttps(page.link); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open Facebook Page \u2192";
+                info.appendChild(a);
+            }
+            left.appendChild(info);
+            bar.appendChild(left);
+
+            if (ig && ig.username) {
+                var right = document.createElement("div"); right.className = "id-chip";
+                if (safeHttps(ig.profile_picture_url)) {
+                    var iav = document.createElement("img"); iav.src = safeHttps(ig.profile_picture_url); iav.alt = "@" + ig.username;
+                    right.appendChild(iav);
+                }
+                var iinfo = document.createElement("div");
+                var inm = document.createElement("div"); inm.className = "id-name"; inm.textContent = "Instagram: @" + ig.username;
+                var imeta = document.createElement("div"); imeta.className = "id-meta";
+                var iparts = [];
+                if (typeof ig.followers_count === "number") iparts.push(ig.followers_count + " followers");
+                if (typeof ig.media_count === "number") iparts.push(ig.media_count + " posts");
+                imeta.textContent = iparts.join(" · ") || "Linked professional account";
+                iinfo.appendChild(inm); iinfo.appendChild(imeta);
+                right.appendChild(iinfo);
+                bar.appendChild(right);
+            }
+        }
+
+        function renderPostCards(container, items, kind) {
+            container.innerHTML = "";
+            if (!items || !items.length) return;
+            items.forEach(function (it) {
+                var card = document.createElement("article"); card.className = "post-card";
+                var pic = safeHttps(it.picture_url);
+                if (pic) {
+                    var img = document.createElement("img"); img.className = "post-thumb"; img.src = pic; img.alt = kind === "fb" ? "Facebook post media" : "Instagram post media";
+                    card.appendChild(img);
+                }
+                var body = document.createElement("div"); body.className = "post-body";
+                var dt = document.createElement("div"); dt.className = "post-date"; dt.textContent = fmtDate(kind === "fb" ? it.created_time : it.timestamp);
+                var txt = document.createElement("p"); txt.className = "post-text"; txt.textContent = (kind === "fb" ? it.message : it.caption) || "(Media post)";
+                var stats = document.createElement("div"); stats.className = "post-stats";
+                var s1 = document.createElement("span"); s1.textContent = (it.likes || 0) + " likes"; stats.appendChild(s1);
+                var s2 = document.createElement("span"); s2.textContent = (it.comments || 0) + " comments"; stats.appendChild(s2);
+                if (kind === "fb") {
+                    var s3 = document.createElement("span"); s3.textContent = (it.shares || 0) + " shares"; stats.appendChild(s3);
+                }
+                body.appendChild(dt); body.appendChild(txt); body.appendChild(stats);
+                var link = safeHttps(kind === "fb" ? it.permalink_url : it.permalink);
+                if (link) {
+                    var a = document.createElement("a"); a.className = "post-link"; a.href = link; a.target = "_blank"; a.rel = "noopener";
+                    a.textContent = kind === "fb" ? "View on Facebook \u2192" : "View on Instagram \u2192";
+                    body.appendChild(a);
+                }
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        function loadMetaActivity() {
+            var btn = $("btn-refresh-posts"), st = $("meta-posts-status");
+            btn.disabled = true; btn.textContent = "Loading...";
+            st.textContent = "Fetching live posts and engagement from Meta...";
+            st.classList.remove("hidden");
+            return api("/meta/posts").then(function (d) {
+                renderIdentity(d.page, d.instagram);
+                renderPostCards($("meta-fb-posts"), d.posts || [], "fb");
+                var fbCount = (d.posts || []).length;
+                if (fbCount) {
+                    st.textContent = "Showing " + fbCount + " recent Facebook Page post" + (fbCount === 1 ? "" : "s") + " for " + ((d.page && d.page.name) || "connected Page") + ".";
+                } else {
+                    st.textContent = (d.errors && d.errors.posts) ? ("Note: " + d.errors.posts) : "No published Facebook Page posts found yet. Publish a post above to see it here.";
+                }
+                var igSec = $("meta-ig-section");
+                if (d.instagram && d.instagram.media && d.instagram.media.length) {
+                    $("meta-ig-heading").textContent = "Recent Instagram Posts (@" + d.instagram.username + ")";
+                    renderPostCards($("meta-ig-posts"), d.instagram.media, "ig");
+                    igSec.classList.remove("hidden");
+                } else {
+                    igSec.classList.add("hidden");
+                }
+            }).catch(function (e) {
+                st.textContent = "Could not load Page activity: " + e.message;
+                st.classList.remove("hidden");
+            }).then(function () {
+                btn.disabled = false; btn.textContent = "Refresh Page Activity";
+            });
+        }
+
+        function syncMetaWorkspace(info) {
+            var ws = $("meta-workspace");
+            var connected = info && info.status === "connected";
+            ws.classList.toggle("hidden", !connected);
+            if (!connected) { metaLoadedOnce = false; return; }
+            $("pub-account-pill").textContent = info.account || "Connected";
+            $("pub-dest-label").textContent = "Publishing to: " + (info.account || "your connected Facebook Page");
+            var hasIg = (info.account || "").indexOf("Instagram @") !== -1;
+            $("pub-ig").disabled = !hasIg;
+            if (!hasIg) $("pub-ig").checked = false;
+            if (!metaLoadedOnce) {
+                metaLoadedOnce = true;
+                loadMetaActivity();
+            }
+        }
+
         function load() {
             return api("/me").then(function (d) {
                 $("welcome").textContent = "Signed in as " + d.client.name + " (" + d.client.email + ")";
                 setStatus("google", d.connections.google);
                 setStatus("meta", d.connections.meta);
                 renderPages(d.connections.meta.pages);
+                syncMetaWorkspace(d.connections.meta);
                 show("view-portal");
             }).catch(function (e) {
                 if (e.status === 401 || e.status === 403) { localStorage.removeItem(KEY); session = null; show("view-signin"); if (e.status === 403) msg(e.message, "bad"); }
@@ -260,6 +497,60 @@
                     .catch(function (e) { b.disabled = false; msg(e.message, "bad"); });
             };
         });
+
+        $("btn-use-sample").onclick = function () {
+            $("pub-image-url").value = SAMPLE_IMG;
+            if (!$("pub-caption").value.trim()) {
+                $("pub-caption").value = "Published from Magnetic Mind Social Scheduler.";
+            }
+            updatePreview();
+        };
+        $("pub-image-url").oninput = updatePreview;
+        $("btn-refresh-posts").onclick = function () { loadMetaActivity(); };
+
+        $("form-meta-publish").onsubmit = function (ev) {
+            ev.preventDefault();
+            var b = $("btn-publish-now"), box = $("pub-result");
+            b.disabled = true; b.textContent = "Publishing...";
+            box.className = "pub-result"; box.textContent = "Sending post to Meta Graph API...";
+            box.classList.remove("hidden");
+            api("/meta/publish", {
+                method: "POST",
+                body: {
+                    caption: $("pub-caption").value,
+                    image_url: $("pub-image-url").value,
+                    publish_facebook: $("pub-fb").checked,
+                    publish_instagram: $("pub-ig").checked && !$("pub-ig").disabled
+                }
+            }).then(function (d) {
+                box.innerHTML = "";
+                box.className = "pub-result " + (d.ok ? "ok" : "bad");
+                function addRow(label, r) {
+                    if (!r) return;
+                    var row = document.createElement("div");
+                    if (r.ok) {
+                        row.appendChild(document.createTextNode("\u2705 " + label + " published (ID: " + r.id + ") "));
+                        if (safeHttps(r.permalink)) {
+                            var a = document.createElement("a"); a.href = safeHttps(r.permalink); a.target = "_blank"; a.rel = "noopener"; a.textContent = "View live post \u2192";
+                            row.appendChild(a);
+                        }
+                    } else {
+                        row.textContent = "\u274c " + label + ": " + (r.error || "Failed");
+                    }
+                    box.appendChild(row);
+                }
+                addRow("Facebook Page (" + (d.page_name || "") + ")", d.facebook);
+                addRow("Instagram (@" + (d.instagram_username || "") + ")", d.instagram);
+                if (d.ok) {
+                    setTimeout(function () { loadMetaActivity(); }, 2500);
+                }
+            }).catch(function (e) {
+                box.className = "pub-result bad";
+                box.textContent = "\u274c " + e.message;
+            }).then(function () {
+                b.disabled = false; b.textContent = "Publish Now";
+            });
+        };
 
         $("form-login-link").onsubmit = function (ev) {
             ev.preventDefault();
