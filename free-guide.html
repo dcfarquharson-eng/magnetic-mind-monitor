@@ -113,7 +113,9 @@
 
         <!-- Form -->
         <div id="form-section">
-            <input type="email" id="email" placeholder="Enter your best email..." required>
+            <input type="email" id="email" placeholder="Enter your best email..." required autocomplete="email">
+            <br>
+            <input type="password" id="password" placeholder="Create a password (min 6 chars)..." required autocomplete="new-password" style="margin-top: 10px;">
             <br>
             <button class="cta-btn" onclick="submitLead()">GET THE FREE GUIDE</button>
             <div class="spam-notice">We respect your privacy. No spam, ever.</div>
@@ -125,12 +127,18 @@
         const API_BASE = "https://backend-deploy-hlq8.onrender.com/api";
 
         async function submitLead() {
-            const email = document.getElementById('email').value;
+            const email = document.getElementById('email').value.trim();
+            const password = (document.getElementById('password')?.value || '').trim();
             const msg = document.getElementById('msg');
             const btn = document.querySelector('.cta-btn');
 
             if (!email.includes('@')) {
                 msg.textContent = "Please enter a valid email address.";
+                msg.style.color = "#ff6b6b";
+                return;
+            }
+            if (password.length < 6) {
+                msg.textContent = "Please create a password (at least 6 characters).";
                 msg.style.color = "#ff6b6b";
                 return;
             }
@@ -141,20 +149,24 @@
             btn.style.opacity = "0.7";
 
             try {
-                // 1. Join Institute (Create Account)
                 const res = await fetch(`${API_BASE}/institute/join`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email })
+                    body: JSON.stringify({ email: email, password: password })
                 });
                 const data = await res.json();
 
-                if (data.status === 'ok') {
-                    // Success!
-                    msg.textContent = "Success! Check your email for the guide.";
+                if (data.status === 'ok' || data.status === 'exists') {
+                    msg.textContent = data.status === 'ok'
+                        ? "Success! Downloading your free guide..."
+                        : "Welcome back! Downloading your free guide...";
                     msg.style.color = "#64ffda";
+                    if (data.token) {
+                        localStorage.setItem('magnetic_email', email);
+                        localStorage.removeItem('magnetic_token');
+                        localStorage.setItem('magnetic_session', data.token);
+                    }
 
-                    // Simulating automatic download
                     const link = document.createElement('a');
                     link.href = 'StickPerson_Guide.pdf';
                     link.download = 'StickPerson_Guide.pdf';
@@ -162,21 +174,21 @@
                     link.click();
                     document.body.removeChild(link);
 
-                    // Redirect to dashboard after 3 seconds (as a logged-in user simulation)
-                    // In a real app, we'd auto-login, but for now we redirect to login prompt
                     setTimeout(() => {
-                        window.location.href = "index.html";
+                        window.location.href = data.token ? "institute_dashboard.html" : "index.html#login";
                     }, 3000);
                 } else {
-                    msg.textContent = "Error: " + data.message;
+                    msg.textContent = "Error: " + (data.message || "Unable to unlock guide.");
                     msg.style.color = "#ff6b6b";
                     btn.disabled = false;
+                    btn.style.opacity = "1";
                 }
             } catch (e) {
                 console.error(e);
-                msg.textContent = "Connection error.";
+                msg.textContent = "Connection error. Please try again in a moment.";
                 msg.style.color = "#ff6b6b";
                 btn.disabled = false;
+                btn.style.opacity = "1";
             }
         }
     </script>

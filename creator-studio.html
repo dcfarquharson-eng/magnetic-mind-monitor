@@ -478,9 +478,8 @@
 
     <script>
         // ---------- configuration ----------
-        const qs = new URLSearchParams(location.search);
-        if (qs.get('api')) localStorage.setItem('studio_api', qs.get('api'));
-        const API = localStorage.getItem('studio_api') || 'https://backend-deploy-hlq8.onrender.com';
+        localStorage.removeItem('studio_api');
+        const API = 'https://backend-deploy-hlq8.onrender.com';
         const SESSION_KEY = 'tt_studio_session';
         const MUC = '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>';
         const BCP = '<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>';
@@ -506,7 +505,8 @@
             return body;
         }
 
-        function show(el, cls, html) { el.className = 'status ' + cls; el.innerHTML = html; }
+        function show(el, cls, text) { el.className = 'status ' + cls; el.textContent = text; }
+        function showTrustedHtml(el, cls, html) { el.className = 'status ' + cls; el.innerHTML = html; }
 
         // ---------- step 1: connect ----------
         $('connectTikTokBtn').onclick = () => {
@@ -673,7 +673,7 @@
             show($('postStatus'), 'info', '⏳ Sending your video to TikTok…');
             try {
                 const { publish_id } = await api('/api/tiktok/publish', { method: 'POST', body: fd });
-                show($('postStatus'), 'info',
+                showTrustedHtml($('postStatus'), 'info',
                     '✅ Your video was sent to TikTok. <strong>It may take a few minutes for it to process and appear on your profile.</strong><br>Status: <span id="liveStatus">processing…</span>');
                 pollStatus(publish_id, 0);
             } catch (err) {

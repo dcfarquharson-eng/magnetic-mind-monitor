@@ -483,12 +483,13 @@
             <!-- STEP 1: REQUEST ACCESS (SIGN UP) -->
             <div id="step1">
                 <h2 style="color: var(--accent-gold); margin-bottom: 1rem;">Institute Access</h2>
-                <p>Enter your email to receive your unique access key.</p>
-                <input type="email" id="emailInput" class="modal-input" placeholder="initiate@example.com">
-                <button class="modal-btn" onclick="submitEmail()">Request Access</button>
+                <p>Enter your email and choose a password to unlock Institute access.</p>
+                <input type="email" id="emailInput" class="modal-input" placeholder="initiate@example.com" autocomplete="email">
+                <input type="password" id="signupPasswordInput" class="modal-input" placeholder="Create password (min 6 characters)" autocomplete="new-password">
+                <button class="modal-btn" onclick="submitEmail()">Create Account &amp; Enter</button>
                 <div id="msg1" class="error-msg"></div>
                 <p style="margin-top: 1rem; font-size: 0.9rem; color: #8892b0;">
-                    Already have a code? <a href="#" onclick="showLogin()" style="color: var(--accent-gold);">Login
+                    Already have an account? <a href="#" onclick="showLogin()" style="color: var(--accent-gold);">Login
                         here</a>
                 </p>
             </div>
@@ -646,39 +647,57 @@
         }
 
         async function submitEmail() {
-            const email = document.getElementById('emailInput').value;
+            const email = document.getElementById('emailInput').value.trim();
+            const password = (document.getElementById('signupPasswordInput')?.value || '').trim();
             const msg = document.getElementById('msg1');
 
             if (!email.includes('@')) {
                 msg.textContent = "Please enter a valid email.";
+                msg.style.color = "#ff6b6b";
+                return;
+            }
+            if (password.length < 6) {
+                msg.textContent = "Please create a password (at least 6 characters).";
+                msg.style.color = "#ff6b6b";
                 return;
             }
 
-            msg.textContent = "Sending access code...";
+            msg.textContent = "Creating your account...";
             msg.style.color = "#bdc6db";
 
             try {
                 const res = await fetch(`${API_BASE}/institute/join`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email })
+                    body: JSON.stringify({ email: email, password: password })
                 });
                 const data = await res.json();
 
                 if (data.status === 'ok') {
+                    localStorage.setItem('magnetic_email', email);
+                    localStorage.removeItem('magnetic_token');
+                    if (data.token) {
+                        localStorage.setItem('magnetic_session', data.token);
+                        window.location.href = "institute_dashboard.html";
+                        return;
+                    }
                     document.getElementById('step1').classList.add('hidden');
                     document.getElementById('step2').classList.remove('hidden');
                     document.getElementById('displayEmail').textContent = email;
-                    document.getElementById('loginEmailInput').value = email; // Sync inputs
-                    document.getElementById('loginEmailInput').classList.add('hidden'); // We have the email
+                    document.getElementById('loginEmailInput').value = email;
+                    document.getElementById('loginEmailInput').classList.add('hidden');
                     msg.textContent = "";
+                } else if (data.status === 'exists') {
+                    msg.textContent = data.message || "An account with this email already exists. Please log in.";
+                    msg.style.color = "#f2b45a";
+                    setTimeout(() => showLogin(), 1800);
                 } else {
-                    msg.textContent = data.message || "Error sending email.";
+                    msg.textContent = data.message || "Unable to create account. Please try again.";
                     msg.style.color = "#ff6b6b";
                 }
             } catch (e) {
                 console.error(e);
-                msg.textContent = "Connection error. Is the backend running?";
+                msg.textContent = "Connection error. Please try again in a moment.";
                 msg.style.color = "#ff6b6b";
             }
         }
@@ -708,9 +727,9 @@
                 const data = await res.json();
 
                 if (data.status === 'ok') {
-                    // Success! Save credentials
+                    // Save session JWT only (never store plaintext password/code)
                     localStorage.setItem('magnetic_email', email);
-                    localStorage.setItem('magnetic_token', code); // Using code as token for now
+                    localStorage.removeItem('magnetic_token');
                     localStorage.setItem('magnetic_session', data.token);
 
                     // Redirect

@@ -33,12 +33,20 @@
     </div>
     <script>
         (async () => {
-            const API = localStorage.getItem('studio_api') || 'https://backend-deploy-hlq8.onrender.com';
+            localStorage.removeItem('studio_api');
+            const API = 'https://backend-deploy-hlq8.onrender.com';
             const q = new URLSearchParams(location.search);
             const fail = (m) => {
                 document.getElementById('spin').style.display = 'none';
                 document.getElementById('msg').textContent = 'Could not connect to TikTok';
-                document.getElementById('detail').innerHTML = m + '<br><br><a href="/creator-studio.html">Back to Creator Studio</a>';
+                const detail = document.getElementById('detail');
+                detail.textContent = String(m || 'Unknown error');
+                detail.appendChild(document.createElement('br'));
+                detail.appendChild(document.createElement('br'));
+                const link = document.createElement('a');
+                link.href = '/creator-studio.html';
+                link.textContent = 'Back to Creator Studio';
+                detail.appendChild(link);
             };
             if (q.get('error')) return fail(q.get('error_description') || q.get('error'));
             if (!q.get('code') || !q.get('state')) return fail('Missing authorization code.');

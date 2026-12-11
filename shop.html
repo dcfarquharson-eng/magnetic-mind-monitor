@@ -2718,9 +2718,9 @@
                     statusDiv.style.color = '#ff7b7b';
                 }
             } catch (err) {
-                statusDiv.textContent = 'Enrollment order received! Our team will contact you shortly.';
-                statusDiv.style.color = '#5fd3a0';
-                setTimeout(closePurchaseModal, 3000);
+                console.error('Enrollment order submission failed:', err);
+                statusDiv.textContent = 'We could not submit your enrollment order due to a connection error. Please try again in a moment or contact us via the Contact page.';
+                statusDiv.style.color = '#ff7b7b';
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Submit Order & Enroll';
