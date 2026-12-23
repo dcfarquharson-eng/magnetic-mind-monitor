@@ -192,11 +192,12 @@
                     <div class="logo tt" aria-hidden="true">TT</div>
                     <div>
                         <h3>TikTok</h3>
-                        <p>A one-time, 5-minute setup with Devon. You sign in yourself; we never see your password.</p>
-                        <div class="status warn" id="status-tiktok"><span class="dot"></span><span>Set up together</span></div>
+                        <p>Publish your approved Shorts and videos directly to your TikTok account.</p>
+                        <div class="status" id="status-tiktok"><span class="dot"></span><span>Not connected</span></div>
                     </div>
                     <div class="actions">
-                        <a class="btn ghost" id="btn-tiktok-setup" href="mailto:admin@themagneticmind.institute?subject=TikTok%20setup%20for%20Social%20Scheduler">Book setup</a>
+                        <button class="btn" type="button" id="btn-connect-tiktok">Connect TikTok</button>
+                        <button class="btn danger hidden" type="button" id="btn-disconnect-tiktok">Disconnect</button>
                     </div>
                 </div>
             </div>
@@ -294,11 +295,13 @@
         }
 
         function setStatus(p, info) {
+            info = info || { status: "not_connected", account: null };
             var el = $("status-" + p), label = el.querySelector("span:last-child");
             var connected = info.status === "connected", pending = info.status === "pending_page";
             el.className = "status" + (connected ? " ok" : pending ? " warn" : "");
             label.textContent = connected ? "Connected: " + info.account : pending ? "Choose which Page to use" : "Not connected";
-            $("btn-connect-" + p).textContent = connected ? "Reconnect" : (p === "google" ? "Connect YouTube" : "Connect Facebook & Instagram");
+            var defaultLabel = p === "google" ? "Connect YouTube" : (p === "meta" ? "Connect Facebook & Instagram" : "Connect TikTok");
+            $("btn-connect-" + p).textContent = connected ? "Reconnect" : defaultLabel;
             $("btn-connect-" + p).className = connected ? "btn ghost" : "btn";
             $("btn-disconnect-" + p).classList.toggle("hidden", !connected && !pending);
         }
@@ -475,6 +478,7 @@
                 $("welcome").textContent = "Signed in as " + d.client.name + " (" + d.client.email + ")";
                 setStatus("google", d.connections.google);
                 setStatus("meta", d.connections.meta);
+                setStatus("tiktok", d.connections.tiktok);
                 renderPages(d.connections.meta.pages);
                 syncMetaWorkspace(d.connections.meta);
                 show("view-portal");
@@ -484,7 +488,7 @@
             });
         }
 
-        ["google", "meta"].forEach(function (p) {
+        ["google", "meta", "tiktok"].forEach(function (p) {
             $("btn-connect-" + p).onclick = function () {
                 var b = this; b.disabled = true; msg("Opening the sign-in page...", "info");
                 api("/connect/" + p + "/start").then(function (d) { window.location.href = d.auth_url; })
@@ -576,6 +580,7 @@
         if (invite || login || done || err) history.replaceState(null, "", location.pathname);
         if (done === "google") msg("YouTube connected.", "ok");
         if (done === "meta") msg("Facebook connected. If you manage more than one Page, choose one below.", "ok");
+        if (done === "tiktok") msg("TikTok connected.", "ok");
         if (err) msg(err, "bad");
         if (!done && !err && clientBrand) msg("Welcome, " + clientBrand + "! Connect your social accounts below to finish your setup.", "ok");
 

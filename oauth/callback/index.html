@@ -34,8 +34,38 @@
     <script>
         (async () => {
             localStorage.removeItem('studio_api');
-            const API = 'https://backend-deploy-hlq8.onrender.com';
             const q = new URLSearchParams(location.search);
+            const state = q.get('state') || '';
+            const code = q.get('code') || '';
+            const err = q.get('error_description') || q.get('error');
+
+            // Social Scheduler Connect Portal OAuth flow (state prefixed with "tiktok.")
+            // Reuses the already-approved /oauth/callback/ redirect URI without touching TikTok App settings.
+            if (state.startsWith('tiktok.')) {
+                const SCHED_API = 'https://win22-lab.tail2e2060.ts.net/api/sched';
+                const PORTAL = '/scheduler/connect/';
+                const back = (param, value) => location.replace(PORTAL + '?' + param + '=' + encodeURIComponent(value));
+                history.replaceState(null, '', location.pathname);
+                if (err) return back('err', 'The TikTok connection was cancelled or not allowed (' + String(err).replace(/\+/g, ' ') + ').');
+                if (!code) return back('err', 'TikTok did not return an authorization code. Please press Connect TikTok again.');
+                const schedSession = localStorage.getItem('sched_session');
+                if (!schedSession) return back('err', 'Please sign in to the portal first, then press Connect TikTok again.');
+                try {
+                    const r = await fetch(SCHED_API + '/connect/exchange', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-Sched-Session': schedSession },
+                        body: JSON.stringify({ code, state })
+                    });
+                    const d = await r.json().catch(() => ({}));
+                    if (!r.ok) return back('err', d.detail || ('Error ' + r.status));
+                    return back('done', d.provider || 'tiktok');
+                } catch (e) {
+                    return back('err', 'Could not reach the server. Please press Connect TikTok again.');
+                }
+            }
+
+            // Legacy Creator Studio flow
+            const API = 'https://backend-deploy-hlq8.onrender.com';
             const fail = (m) => {
                 document.getElementById('spin').style.display = 'none';
                 document.getElementById('msg').textContent = 'Could not connect to TikTok';
@@ -48,13 +78,13 @@
                 link.textContent = 'Back to Creator Studio';
                 detail.appendChild(link);
             };
-            if (q.get('error')) return fail(q.get('error_description') || q.get('error'));
-            if (!q.get('code') || !q.get('state')) return fail('Missing authorization code.');
+            if (err) return fail(err);
+            if (!code || !state) return fail('Missing authorization code.');
             try {
                 const r = await fetch(API + '/api/tiktok/exchange', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ code: q.get('code'), state: q.get('state') })
+                    body: JSON.stringify({ code, state })
                 });
                 const j = await r.json();
                 if (!r.ok) return fail(j.detail || ('HTTP ' + r.status));
